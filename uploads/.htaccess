@@ -1,0 +1,28 @@
+# Disable directory listing
+Options -Indexes
+
+# Allow only specific file types
+<FilesMatch "^(?!(.*\.(pdf|doc|docx|jpg|jpeg|png)$)).*$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Set proper content types
+<FilesMatch "\.pdf$">
+    ForceType application/pdf
+</FilesMatch>
+<FilesMatch "\.doc$">
+    ForceType application/msword
+</FilesMatch>
+<FilesMatch "\.docx$">
+    ForceType application/vnd.openxmlformats-officedocument.wordprocessingml.document
+</FilesMatch>
+<FilesMatch "\.jpg$">
+    ForceType image/jpeg
+</FilesMatch>
+<FilesMatch "\.jpeg$">
+    ForceType image/jpeg
+</FilesMatch>
+<FilesMatch "\.png$">
+    ForceType image/png
+</FilesMatch>
